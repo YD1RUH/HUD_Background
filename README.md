@@ -1,98 +1,98 @@
 # HUD Wallpaper
 
-Wallpaper hidup bergaya HUD untuk Windows. Menampilkan CPU, RAM, storage, network, jam, dan berita dunia secara langsung di desktop.
+A live, HUD-style wallpaper for Windows. It shows CPU, RAM, storage, network, clock, and world news on your desktop in real time.
 
-![Tampilan HUD](docs/hud.jpg)
+![HUD view](docs/hud.jpg)
 
-Klik judul berita di garis tengah untuk membuka panel berita:
+Click a headline in the middle ticker to open the news panel:
 
-![Panel berita](docs/news.jpg)
+![News panel](docs/news.jpg)
 
-*Gambar di atas memakai data contoh.*
+*The images above use sample data.*
 
-## Kebutuhan
+## Requirements
 
-- Windows 11 64-bit. Windows 10 64-bit belum diuji.
-- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Biasanya sudah ada di Windows 11.
-- Koneksi internet untuk berita.
+- Windows 11 64-bit. Windows 10 64-bit has not been tested.
+- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows 11 usually includes it.
+- An internet connection for the news.
 
-## Instalasi
+## Installation
 
-1. Buka halaman [Releases](../../releases/latest).
-2. Unduh `HudWallpaper.exe` dan `install.bat`. Simpan keduanya di folder yang sama.
-3. Klik dua kali `install.bat`. Hak administrator tidak diperlukan.
-4. Tekan `Win+D` untuk melihat desktop.
+1. Open the [Releases](../../releases/latest) page.
+2. Download `HudWallpaper.exe` and `install.bat`. Save both in the same folder.
+3. Double-click `install.bat`. Administrator rights are not required.
+4. Press `Win+D` to see the desktop.
 
-Program dipasang di `%LOCALAPPDATA%\Programs\HudWallpaper` dan otomatis menyala saat login.
+The program is installed in `%LOCALAPPDATA%\Programs\HudWallpaper` and starts automatically when you sign in.
 
-**Jika muncul peringatan SmartScreen:** exe ini belum ditandatangani secara digital. Pastikan file berasal dari halaman Releases repo ini. Jika Anda memercayainya, klik **More info**, lalu **Run anyway**.
+**If SmartScreen shows a warning:** the exe is not digitally signed. Make sure the file came from this repository's Releases page. If you trust it, click **More info**, then **Run anyway**.
 
-**Jika WebView2 belum ada:** installer membuka halaman unduhan Microsoft. Pasang WebView2, lalu jalankan `install.bat` lagi.
+**If WebView2 is missing:** the installer opens the Microsoft download page. Install WebView2, then run `install.bat` again.
 
-## Penggunaan
+## Usage
 
-| Aksi | Cara |
+| Action | How |
 |---|---|
-| Buka berita | Klik judul di garis tengah |
-| Scroll berita | Putar wheel di atas panel |
-| Buka artikel di browser | Klik kartu berita atau **OPEN FULL STORY** |
-| Tutup panel | Klik **✕** atau judul yang sama |
-| Menu | Klik kanan ikon HUD di tray |
+| Open a story | Click a headline in the middle ticker |
+| Scroll the news | Turn the mouse wheel over the panel |
+| Open the article in your browser | Click a news card or **OPEN FULL STORY** |
+| Close the panel | Click **✕** or the same headline |
+| Menu | Right-click the HUD icon in the tray |
 
-Animasi berhenti sementara saat window maximized atau fullscreen menutupi desktop.
+The animation pauses while a maximized or fullscreen window covers the desktop.
 
-## Pengaturan
+## Settings
 
-Klik kanan ikon tray, pilih **Edit config.json**, simpan perubahan, lalu pilih **Restart**.
+Right-click the tray icon, choose **Edit config.json**, save your changes, then choose **Restart**.
 
-| Kunci | Default | Fungsi |
+| Key | Default | Purpose |
 |---|---|---|
-| `callsign` | `YD1RUH` | Nama di layar welcome |
-| `welcomeOnUnlock` | `true` | Putar welcome setelah unlock |
-| `welcomeOnNewDesktop` | `true` | Putar welcome di virtual desktop baru |
-| `fps` | `60` | Batas fps |
-| `fpsOnBattery` | `30` | Batas fps saat memakai baterai |
-| `glitch` | `1.0` | Kekuatan efek glitch, `0` untuk mematikan |
-| `pauseWhenCovered` | `true` | Berhenti saat desktop tertutup |
-| `pingHost` | `1.1.1.1` | Alamat untuk mengukur ping |
-| `newsRefreshMinutes` | `10` | Jeda pembaruan berita, dalam menit |
-| `newsFeeds` | BBC, Al Jazeera, NPR | Daftar RSS untuk garis berita |
+| `callsign` | `YD1RUH` | Name on the welcome screen |
+| `welcomeOnUnlock` | `true` | Play the welcome screen after unlocking |
+| `welcomeOnNewDesktop` | `true` | Play the welcome screen on a new virtual desktop |
+| `fps` | `60` | Frame rate limit |
+| `fpsOnBattery` | `30` | Frame rate limit on battery power |
+| `glitch` | `1.0` | Strength of the glitch effect, `0` turns it off |
+| `pauseWhenCovered` | `true` | Pause while the desktop is covered |
+| `pingHost` | `1.1.1.1` | Address used to measure ping |
+| `newsRefreshMinutes` | `10` | Minutes between news updates |
+| `newsFeeds` | BBC, Al Jazeera, NPR | RSS feeds for the news ticker |
 
-## Update
+## Updating
 
-Unduh kedua file dari rilis terbaru, lalu jalankan `install.bat` lagi. Pengaturan Anda tetap tersimpan.
+Download both files from the latest release, then run `install.bat` again. Your settings are kept.
 
-## Uninstall
+## Uninstalling
 
-Buka Command Prompt di folder tempat `install.bat` berada, lalu jalankan:
+Open Command Prompt in the folder that contains `install.bat`, then run:
 
 ```bat
 install.bat /uninstall
 ```
 
-Program, pengaturan, dan log akan dihapus.
+This removes the program, its settings, and its logs.
 
-## Privasi
+## Privacy
 
-- Data sistem hanya ditampilkan di layar dan tidak dikirim ke mana pun.
-- Program mengambil RSS dari sumber berita dan melakukan ping ke `pingHost`.
-- Saat Anda mengklik berita, judulnya dikirim ke Google News dan Bing News untuk mencari berita terkait dan gambar. Artikel dan gambarnya diambil dari situs penerbit.
+- System data is only shown on screen. It is not sent anywhere.
+- The program downloads RSS feeds from the news sources and pings `pingHost`.
+- When you click a headline, its title is sent to Google News and Bing News to find related stories and pictures. The article and its pictures are loaded from the publisher's site.
 
-## Masalah umum
+## Troubleshooting
 
-- **Wallpaper tidak muncul:** klik kanan ikon tray, lalu pilih **Restart**.
-- **Klik berita tidak merespons:** pastikan tidak ada ikon desktop di atas judul berita.
-- **Masalah lain:** periksa log di `%LOCALAPPDATA%\HudWallpaper\log.txt`.
+- **The wallpaper does not appear:** right-click the tray icon, then choose **Restart**.
+- **Clicking a headline does nothing:** make sure no desktop icon covers the headline.
+- **Other problems:** check the log at `%LOCALAPPDATA%\HudWallpaper\log.txt`.
 
-## Build dari source
+## Building from source
 
-Membutuhkan .NET Framework 4.x, yang sudah ada di Windows.
+Requires .NET Framework 4.x, which is included with Windows.
 
 ```bat
 build.cmd release\HudWallpaper.exe
 ```
 
-## Komponen pihak ketiga
+## Third-party components
 
-- Font Oxanium dan Share Tech Mono, lisensi SIL Open Font License. Teks lisensi ada di `web/fonts`.
-- Microsoft WebView2 SDK. Teks lisensi ada di `lib/WebView2-LICENSE.txt`.
+- Oxanium and Share Tech Mono fonts, SIL Open Font License. License texts are in `web/fonts`.
+- Microsoft WebView2 SDK. License text is in `lib/WebView2-LICENSE.txt`.
