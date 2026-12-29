@@ -1,0 +1,36 @@
+/* Sizes use --u: one unit of the 1280x720 HUD space, set from news.js. */
+#news { position: fixed; top: 0; right: 0; width: 25%; height: 100%; box-sizing: border-box; overflow: hidden; visibility: hidden; will-change: transform;
+  background: #1a0f1c; color: #9fe9cd; font: 400 calc(var(--u) * 10.5)/1.45 Hud, "Yu Gothic UI", sans-serif; border-left: calc(var(--u) * 1.5) solid #42f5bd;
+  box-shadow: 0 0 calc(var(--u) * 14) rgba(43, 240, 154, .35); }
+#news .head { position: absolute; left: 0; right: 0; top: var(--top); height: calc(var(--u) * 46); padding: 0 calc(var(--u) * 12); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #36c98f; }
+#news .head b { display: block; font-size: calc(var(--u) * 15); line-height: 1.15; font-weight: 800; color: #42f5bd; }
+#news .head small { font: calc(var(--u) * 9) Term, monospace; color: #2bf09a; }
+#news .close { width: calc(var(--u) * 28); height: calc(var(--u) * 26); display: grid; place-items: center; background: #1fb87c; color: #06281b; font-weight: 800; font-size: calc(var(--u) * 14); }
+#news .view { position: absolute; left: 0; right: 0; top: calc(var(--top) + var(--u) * 47); bottom: var(--bottom); overflow: hidden; }
+#news .body { padding: calc(var(--u) * 12); padding-right: calc(var(--u) * 16); }
+#news .bar { position: absolute; right: calc(var(--u) * 4); top: 0; width: calc(var(--u) * 4); background: #2bf09a; }
+#news .tag { display: flex; gap: calc(var(--u) * 6); align-items: center; font: calc(var(--u) * 9) Term, monospace; color: #a4dc14; }
+#news .tag i { font: 800 calc(var(--u) * 8.5) Hud; background: #2bf09a; color: #06281b; padding: calc(var(--u) * 1) calc(var(--u) * 5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; box-sizing: border-box; }
+#news h1 { margin: calc(var(--u) * 7) 0; font-size: calc(var(--u) * 17); line-height: 1.22; font-weight: 700; color: #42f5bd; }
+#news p { margin: 0 0 calc(var(--u) * 8); color: #c4eedd; }
+#news p.lead { color: #42f5bd; border-left: calc(var(--u) * 2) solid #d8c41a; padding-left: calc(var(--u) * 7); }
+#news .open { display: inline-block; margin: calc(var(--u) * 2) 0 calc(var(--u) * 12); padding: calc(var(--u) * 5) calc(var(--u) * 10); font-weight: 800; font-size: calc(var(--u) * 10); background: #a4dc14; color: #06281b; }
+#news .sec { margin: calc(var(--u) * 2) 0 calc(var(--u) * 9); padding: calc(var(--u) * 5) 0; border: solid #36c98f; border-width: 1px 0; font-weight: 800; color: #a4dc14; }
+#news .pic { position: relative; aspect-ratio: 16/9; overflow: hidden; background: repeating-linear-gradient(135deg, #0b3a28 0 8px, #0d2a22 8px 16px); display: grid; place-items: center; font-weight: 800; color: #1fb87c; text-align: center; border: 1px solid #137a4e; box-sizing: border-box; }
+#news .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 100% 0); filter: saturate(.85) contrast(1.05); }
+#news .pic.on img { animation: scan .8s cubic-bezier(.3, 0, .2, 1) forwards; }
+#news .pic.on::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; height: 3px; background: #42f5bd; box-shadow: 0 0 12px #2bf09a; animation: line .8s cubic-bezier(.3, 0, .2, 1) forwards; }
+#news .pic::after { content: ""; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(0deg, rgba(6, 40, 27, .28) 0 1px, transparent 1px 3px); }
+#news .card { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: calc(var(--u) * 8); padding: calc(var(--u) * 7) 0; border-bottom: 1px solid #1f4a2c; }
+#news .card .pic { font-size: calc(var(--u) * 8); align-self: start; }
+#news .card h2 { margin: calc(var(--u) * 3) 0 0; font-size: calc(var(--u) * 10.5); line-height: 1.3; font-weight: 600; color: #42f5bd; }
+#news .card .tag { flex-wrap: wrap; row-gap: 2px; }
+#news .in { animation: in .5s cubic-bezier(.2, .8, .2, 1) both; }
+#news .hit { animation: hit .35s steps(4); }
+#news .load { font: calc(var(--u) * 10) Term, monospace; color: #2bf09a; }
+#news .load div { height: calc(var(--u) * 9); margin-top: calc(var(--u) * 7); background: linear-gradient(90deg, #0b3a28 30%, #1fb87c 50%, #0b3a28 70%) 0 0/300% 100%; animation: shine 1.1s linear infinite; }
+@keyframes in { from { opacity: 0; transform: translateX(18%); } 60% { opacity: .5; } to { opacity: 1; transform: none; } }
+@keyframes scan { to { clip-path: inset(0); } }
+@keyframes line { from { top: 0; opacity: 1; } 90% { opacity: 1; } to { top: 100%; opacity: 0; } }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes hit { 0%, 50% { background-color: #42f5bd; color: #06281b; } 25%, 75% { background-color: #137a4e; } }

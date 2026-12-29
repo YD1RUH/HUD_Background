@@ -1,0 +1,16 @@
+{
+  "fps": 60,
+  "fpsOnBattery": 30,
+  "glitch": 1.0,
+  "callsign": "YD1RUH",
+  "welcomeOnUnlock": true,
+  "welcomeOnNewDesktop": true,
+  "pauseWhenCovered": true,
+  "pingHost": "1.1.1.1",
+  "newsRefreshMinutes": 10,
+  "newsFeeds": [
+    { "name": "BBC WORLD", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "name": "AL JAZEERA", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "name": "NPR WORLD", "url": "https://feeds.npr.org/1004/rss.xml" }
+  ]
+}
